@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ink: #080B12;
+  --ink-1: #0B0F19;
+  --ink-2: #101623;
+  --ink-3: #161D2E;
+  --ink-4: #1C2436;
+  --line: rgba(148, 163, 196, 0.12);
+  --line-2: rgba(148, 163, 196, 0.22);
+  --amber: #EDAA45;
+  --amber-2: #F4C777;
+  --amber-soft: rgba(237, 170, 69, 0.13);
+  --amber-glow: rgba(237, 170, 69, 0.35);
+  --paper: #EEF0F4;
+  --paper-dim: rgba(238, 240, 244, 0.7);
+  --slate: #93A0BD;
+  --slate-dim: #5B6483;
+  --slate-faint: #3C4258;
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.13);
+  --red: #EB5D48;
+  --red-soft: rgba(235, 93, 72, 0.14);
+  --violet: #8B8FE8;
+  
+  --flame: #F4934A;
+  --flame-soft: rgba(244, 147, 74, 0.15);
+  --focus-dim: rgba(4, 6, 12, 0.86);
+  --chalk: rgba(238, 240, 244, 0.5);
+}
+
+body {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse 1300px 850px at 20% 15%, rgba(244, 199, 119, 0.32), transparent 60%),
+    radial-gradient(ellipse 1150px 780px at 82% 78%, rgba(244, 147, 74, 0.24), transparent 62%),
+    radial-gradient(ellipse 950px 680px at 50% 50%, rgba(139, 143, 232, 0.12), transparent 68%);
+  background-size: 220% 220%, 220% 220%, 180% 180%;
+  background-repeat: no-repeat;
+  animation: studyGlow 26s ease-in-out infinite alternate;
+  color: var(--paper);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes studyGlow {
+  0% { background-position: 0% 0%, 100% 100%, 40% 60%; }
+  50% { background-position: 60% 40%, 30% 70%, 60% 30%; }
+  100% { background-position: 20% 80%, 80% 20%, 50% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+    background-position: 0% 0%, 100% 100%, 40% 60%;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-4);
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--slate-dim);
+}
+
+/* Hide default scrollbar for cmdk / sidebar lists */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus outline glow */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* View transitions */
+.view-enter {
+  opacity: 0;
+  transform: translateY(18px) scale(0.99);
+}
+.view-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Caret Mirror for ink-blots */
+#caretMirror {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.ink-blot {
+  position: absolute;
+  z-index: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--amber-glow), transparent 70%);
+  pointer-events: none;
+  animation: ink-bloom 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ink-bloom {
+  from {
+    transform: scale(0.3);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Focus mode style */
+body.focus-mode .rail-sidebar,
+body.focus-mode .main-topbar,
+body.focus-mode .floating-ai-button,
+body.focus-mode .setup-guide-container {
+  opacity: 0.05 !important;
+  pointer-events: none !important;
+  filter: blur(2px) !important;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+/* Particle chalk trail */
+.chalk-mote {
+  position: fixed;
+  z-index: 850;
+  pointer-events: none;
+  border-radius: 50%;
+  background: rgba(238, 240, 244, 0.5);
+  filter: blur(0.5px);
+  will-change: transform, opacity;
+}

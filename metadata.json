@@ -1,0 +1,6 @@
+{
+  "name": "Command Study Hub",
+  "description": "A highly interactive study companion featuring progress tracking, a Pomodoro focus timer, active recall lists, and immersive GSAP scroll-triggered 3D study assets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
